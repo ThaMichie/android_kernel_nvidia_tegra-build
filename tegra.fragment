@@ -266,3 +266,14 @@ CONFIG_VIDEO_AD5823=m
 # ends in a reset (with the console log in pstore) instead of a frozen tablet. Binds
 # through the nvidia,tegra30-timer compatible in tegra210-smaug-pixelc.dtsi.
 CONFIG_TEGRA_WATCHDOG=m
+
+# --- Pixel C (dragon): USB-C charger ---
+# USB-C charging through the EC: the Pixel C's EC reports the USB-PD feature (the
+# cros-usbpd-charger, -notify and -logger cells appear under cros-ec-dev), so the
+# charger driver gives Android a USB power supply. Without it Android always believes
+# it runs on battery. Later assignments here override the "not set" lines of
+# dragon.fragment.
+CONFIG_CROS_USBPD_NOTIFY=m
+CONFIG_CHARGER_CROS_USBPD=m
+# The PD logger is not needed (its option defaults on with the charger driver).
+# CONFIG_CROS_USBPD_LOGGER is not set

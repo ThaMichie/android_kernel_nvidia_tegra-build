@@ -212,6 +212,8 @@ _DRAGON_MODULES_LIST = [
     "drivers/media/i2c/imx208.ko",
     "drivers/media/i2c/ad5823.ko",
     "drivers/watchdog/tegra_wdt.ko",
+    "drivers/platform/chrome/cros_usbpd_notify.ko",
+    "drivers/power/supply/cros_usbpd-charger.ko",
 ]
 
 kernel_build(
