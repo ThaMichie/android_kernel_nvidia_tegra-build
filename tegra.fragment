@@ -260,3 +260,9 @@ CONFIG_VIDEO_TEGRA=m
 CONFIG_VIDEO_IMX219=m
 CONFIG_VIDEO_IMX208=m
 CONFIG_VIDEO_AD5823=m
+
+# --- Pixel C (dragon): hardware watchdog ---
+# The Tegra hardware watchdog, so Android's watchdogd can feed /dev/watchdog and a hang
+# ends in a reset (with the console log in pstore) instead of a frozen tablet. Binds
+# through the nvidia,tegra30-timer compatible in tegra210-smaug-pixelc.dtsi.
+CONFIG_TEGRA_WATCHDOG=m

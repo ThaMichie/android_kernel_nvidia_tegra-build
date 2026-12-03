@@ -211,6 +211,7 @@ _DRAGON_MODULES_LIST = [
     "drivers/media/i2c/imx219.ko",
     "drivers/media/i2c/imx208.ko",
     "drivers/media/i2c/ad5823.ko",
+    "drivers/watchdog/tegra_wdt.ko",
 ]
 
 kernel_build(
