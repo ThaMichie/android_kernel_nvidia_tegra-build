@@ -206,6 +206,11 @@ _DRAGON_MODULES_LIST = [
     "drivers/memory/tegra/tegra210-emc.ko",
     "drivers/char/tpm/tpm.ko",
     "drivers/char/tpm/tpm_i2c_infineon.ko",
+    "drivers/media/v4l2-core/v4l2-cci.ko",
+    "drivers/staging/media/tegra-video/tegra-video.ko",
+    "drivers/media/i2c/imx219.ko",
+    "drivers/media/i2c/imx208.ko",
+    "drivers/media/i2c/ad5823.ko",
 ]
 
 kernel_build(

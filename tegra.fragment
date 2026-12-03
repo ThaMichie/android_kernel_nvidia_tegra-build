@@ -249,3 +249,14 @@ CONFIG_SND_SOC_NAU8825=m
 # built so that every part of the tablet has a driver.
 CONFIG_TCG_TPM=m
 CONFIG_TCG_TIS_I2C_INFINEON=m
+
+# --- Pixel C (dragon): cameras ---
+# Pixel C (dragon): the cameras. Rear Sony IMX219 with an AD5823 lens, front Sony
+# IMX208, on the Tegra210 VI/CSI (tegra-video, in staging). Appended to
+# tegra.fragment by lineage/apply.sh. The media core, videobuf2 and the V4L2 fwnode
+# and async helpers are built into the GKI kernel already.
+CONFIG_STAGING_MEDIA=y
+CONFIG_VIDEO_TEGRA=m
+CONFIG_VIDEO_IMX219=m
+CONFIG_VIDEO_IMX208=m
+CONFIG_VIDEO_AD5823=m
