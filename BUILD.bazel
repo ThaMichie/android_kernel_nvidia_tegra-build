@@ -177,6 +177,35 @@ _TEGRA_K618_MODULES_LIST = [
     "sound/hda/core/snd-hda-core.ko",
 ]
 
+_DRAGON_MODULES_LIST = [
+    "drivers/platform/chrome/cros_ec.ko",
+    "drivers/platform/chrome/cros-ec-proto.ko",
+    "drivers/platform/chrome/cros_ec_i2c.ko",
+    "drivers/platform/chrome/cros_ec_chardev.ko",
+    "drivers/platform/chrome/cros-ec-sensorhub.ko",
+    "drivers/platform/chrome/cros_ec_lightbar.ko",
+    "drivers/platform/chrome/cros_ec_sysfs.ko",
+    "drivers/mfd/cros_ec_dev.ko",
+    "drivers/iio/common/cros_ec_sensors/cros-ec-sensors-core.ko",
+    "drivers/iio/common/cros_ec_sensors/cros_ec_sensors.ko",
+    "drivers/iio/common/cros_ec_sensors/cros_ec_lid_angle.ko",
+    "drivers/iio/light/cros_ec_light_prox.ko",
+    "drivers/i2c/busses/i2c-cros-ec-tunnel.ko",
+    "drivers/extcon/extcon-usbc-cros-ec.ko",
+    "drivers/rtc/rtc-cros-ec.ko",
+    "drivers/hwmon/cros_ec_hwmon.ko",
+    "drivers/platform/chrome/cros_ec_debugfs.ko",
+    "drivers/gpu/drm/panel/panel-jdi-lpm102a188a.ko",
+    "drivers/video/backlight/lp855x_bl.ko",
+    "drivers/hid/i2c-hid/i2c-hid.ko",
+    "drivers/hid/i2c-hid/i2c-hid-of.ko",
+    "sound/soc/codecs/snd-soc-rt5677.ko",
+    "sound/soc/codecs/snd-soc-rt5677-spi.ko",
+    "sound/soc/codecs/snd-soc-max98357a.ko",
+    "sound/soc/codecs/snd-soc-nau8825.ko",
+    "drivers/memory/tegra/tegra210-emc.ko",
+]
+
 kernel_build(
     name = "kernel_aarch64_tegra",
     srcs = ["//vendor/nvidia/kernel:kernel_aarch64_sources",],
@@ -193,7 +222,7 @@ kernel_build(
         "modules",
     ],
     makefile = "//vendor/nvidia/kernel:Makefile",
-    module_outs = _TEGRA_MODULES_LIST + _TEGRA_K618_MODULES_LIST,
+    module_outs = _TEGRA_MODULES_LIST + _TEGRA_K618_MODULES_LIST + _DRAGON_MODULES_LIST,
     pre_defconfig_fragments = ["tegra.fragment"],
     strip_modules = True,
 )
@@ -214,7 +243,7 @@ kernel_build(
         "modules",
     ],
     makefile = "//vendor/nvidia/kernel:Makefile",
-    module_outs = _TEGRA_MODULES_LIST + _TEGRA_K612_MODULES_LIST,
+    module_outs = _TEGRA_MODULES_LIST + _TEGRA_K612_MODULES_LIST + _DRAGON_MODULES_LIST,
     pre_defconfig_fragments = ["tegra.fragment"],
     strip_modules = True,
 )

@@ -182,3 +182,63 @@ CONFIG_RTW88_8821CU=m
 CONFIG_RTW88_8822CE=m
 CONFIG_RTW89=m
 CONFIG_RTW89_8852CE=m
+
+# --- Pixel C (dragon) ---
+# Pixel C (dragon / smaug) drivers, appended to LineageOS's tegra.fragment
+# (android_kernel_nvidia_tegra-build). All modules: the core kernel is the GKI
+# mixed-build base and can't change. Derived from the boot-test config
+# (kernel/config/smaug-boottest.config), minus boot-test-only debugging options.
+
+# Chrome EC: battery/charger, sensors, lightbar, USB-C, I2C tunnel to the battery gauge
+CONFIG_CHROME_PLATFORMS=y
+CONFIG_CROS_EC=m
+CONFIG_CROS_EC_I2C=m
+CONFIG_CROS_EC_CHARDEV=m
+CONFIG_MFD_CROS_EC_DEV=m
+CONFIG_CROS_EC_SENSORHUB=m
+CONFIG_CROS_EC_LIGHTBAR=m
+CONFIG_CROS_EC_SYSFS=m
+CONFIG_IIO_CROS_EC_SENSORS_CORE=m
+CONFIG_IIO_CROS_EC_SENSORS=m
+CONFIG_IIO_CROS_EC_SENSORS_LID_ANGLE=m
+CONFIG_IIO_CROS_EC_LIGHT_PROX=m
+CONFIG_I2C_CROS_EC_TUNNEL=m
+CONFIG_EXTCON_USBC_CROS_EC=m
+CONFIG_RTC_DRV_CROS_EC=m
+CONFIG_SENSORS_CROS_EC=m
+CONFIG_CROS_EC_DEBUGFS=m
+# Keep the GKI core unchanged and skip what the Pixel C's 2015 EC doesn't have:
+# CHROMEOS_OF_HW_PROBER defaults on with CHROME_PLATFORMS and selects the built-in
+# OF_DYNAMIC, which the shipped GKI core lacks (Tegra modules then fail modpost).
+# CONFIG_CHROMEOS_OF_HW_PROBER is not set
+# CONFIG_LEDS_CROS_EC is not set
+# CONFIG_CHARGER_CROS_PCHG is not set
+# CONFIG_CROS_EC_UCSI is not set
+# CONFIG_CROS_EC_VBC is not set
+# CONFIG_CROS_EC_TYPEC is not set
+# CONFIG_CROS_USBPD_NOTIFY is not set
+
+# Memory clock scaling: the Tegra210 EMC driver (kernel patch 0014 lets it use the
+# tables depthcharge passes); ACTMON devfreq (tegra30-devfreq) is already a module
+CONFIG_TEGRA210_EMC=m
+
+# Display: JDI LPM102A188A DSI panel, LP8557 backlight
+CONFIG_DRM_PANEL_JDI_LPM102A188A=m
+CONFIG_BACKLIGHT_LP855X=m
+
+# Touchscreen (HID over I2C)
+CONFIG_I2C_HID_OF=m
+
+# Audio: RT5677 (with its DSP over SPI), MAX98357A speakers, NAU8825 headset
+CONFIG_SND_SOC_RT5677=m
+CONFIG_SND_SOC_RT5677_SPI=m
+CONFIG_SND_SOC_MAX98357A=m
+CONFIG_SND_SOC_NAU8825=m
+
+# Bluetooth on the BCM4354's UART uses GKI's own hci_uart module (serdev and
+# Broadcom support are enabled there); a vendor fragment can't change GKI modules.
+
+# TPM (Infineon SLB9645TT): in dragon-tpm.fragment and dragon-tpm.modules, applied as
+# a change of its own. The TPM core needs four exports the trimmed GKI kernel doesn't
+# keep (hash_digest_size, securityfs_create_file/_dir, securityfs_remove); they are
+# added to the Tegra symbol list (lineage/kernel-nvidia-kernel/0003).
