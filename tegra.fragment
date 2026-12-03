@@ -242,3 +242,10 @@ CONFIG_SND_SOC_NAU8825=m
 # a change of its own. The TPM core needs four exports the trimmed GKI kernel doesn't
 # keep (hash_digest_size, securityfs_create_file/_dir, securityfs_remove); they are
 # added to the Tegra symbol list (lineage/kernel-nvidia-kernel/0003).
+
+# --- Pixel C (dragon): TPM ---
+# Pixel C (dragon): the TPM, an Infineon SLB9645TT (TPM 1.2) on GEN3_I2C at 0x20.
+# Appended to tegra.fragment by lineage/apply.sh. Android has no user for it; it is
+# built so that every part of the tablet has a driver.
+CONFIG_TCG_TPM=m
+CONFIG_TCG_TIS_I2C_INFINEON=m

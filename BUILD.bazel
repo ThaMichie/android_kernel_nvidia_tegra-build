@@ -204,6 +204,8 @@ _DRAGON_MODULES_LIST = [
     "sound/soc/codecs/snd-soc-max98357a.ko",
     "sound/soc/codecs/snd-soc-nau8825.ko",
     "drivers/memory/tegra/tegra210-emc.ko",
+    "drivers/char/tpm/tpm.ko",
+    "drivers/char/tpm/tpm_i2c_infineon.ko",
 ]
 
 kernel_build(
