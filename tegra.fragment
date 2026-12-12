@@ -302,3 +302,6 @@ CONFIG_CROS_EC_TYPEC=m
 # cros-charge-control (CHARGER_CROS_CONTROL depends on ACPI_BATTERY, no ACPI battery on
 # this DT board), cros-ec-activity (no mainline driver).
 CONFIG_GPIO_CROS_EC=m
+
+# --- GKI core: HWMON=y (gki_defconfig NVME_HWMON=y) ---
+CONFIG_HWMON=y

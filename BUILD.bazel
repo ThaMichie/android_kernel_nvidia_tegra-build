@@ -60,7 +60,6 @@ _TEGRA_MODULES_LIST = [
     "drivers/gpu/drm/drm_ttm_helper.ko",
     "drivers/gpu/host1x/host1x.ko",
     "drivers/hid/hid-nvidia-shield.ko",
-    "drivers/hwmon/hwmon.ko",
     "drivers/hwmon/ina3221.ko",
     "drivers/hwmon/lm90.ko",
     "drivers/hwmon/pwm-fan.ko",
