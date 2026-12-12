@@ -280,3 +280,15 @@ CONFIG_CROS_USBPD_NOTIFY=m
 CONFIG_CHARGER_CROS_USBPD=m
 # The PD logger is not needed (its option defaults on with the charger driver).
 # CONFIG_CROS_USBPD_LOGGER is not set
+
+# --- Pixel C (dragon): USB-C port class ---
+# USB-C port class for the Pixel C's one USB-C port, driven by the EC:
+# /sys/class/typec/port0 with the partner, its power and data roles and role
+# swaps, from the EC's USB-PD stack (EC_CMD_USB_PD_CONTROL; the 2015 EC has no newer
+# TYPEC_* commands, the driver falls back). Binds to the google,cros-ec-typec node in
+# tegra210-smaug-pixelc.dtsi. Needs CROS_USBPD_NOTIFY from dragon-charger.fragment and
+# the GKI core's TYPEC and USB_ROLE_SWITCH.
+CONFIG_CROS_EC_TYPEC=m
+# UCSI stays off: the EC creates the cros_ec_ucsi cell only with EC_FEATURE_UCSI_PPM
+# (PD controller systems); hw-scan.sh lists the EC cells as proof.
+# LEDS_CROS_EC follows only if the scan shows a cros-ec-led cell (EC_FEATURE_LED).
