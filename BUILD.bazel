@@ -211,6 +211,7 @@ _DRAGON_MODULES_LIST = [
     "drivers/platform/chrome/cros_usbpd_notify.ko",
     "drivers/power/supply/cros_usbpd-charger.ko",
     "drivers/platform/chrome/cros-ec-typec.ko",
+    "drivers/gpio/gpio-cros-ec.ko",
 ]
 
 kernel_build(

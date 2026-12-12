@@ -292,3 +292,13 @@ CONFIG_CROS_EC_TYPEC=m
 # UCSI stays off: the EC creates the cros_ec_ucsi cell only with EC_FEATURE_UCSI_PPM
 # (PD controller systems); hw-scan.sh lists the EC cells as proof.
 # LEDS_CROS_EC follows only if the scan shows a cros-ec-led cell (EC_FEATURE_LED).
+
+# --- Pixel C (dragon): EC GPIO ---
+# Drivers for EC cells that cros-ec-dev creates on the Pixel C with no driver built
+# (read-only scan of a running tablet):
+# - cros-ec-gpio: the EC's GPIOs as a gpiochip (names readable, read-only use).
+# Not here: cros-usbpd-logger (a debug aid only, like cros_ec_debugfs: stays "not set"
+# in dragon-charger.fragment; build it in a ktest.sh test kernel when debugging USB-C),
+# cros-charge-control (CHARGER_CROS_CONTROL depends on ACPI_BATTERY, no ACPI battery on
+# this DT board), cros-ec-activity (no mainline driver).
+CONFIG_GPIO_CROS_EC=m
